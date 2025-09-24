@@ -1,0 +1,49 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MusicAlbumExplorer.MainPage"
+             Title="Music Album Explorer">
+
+    <Grid RowDefinitions="Auto, Auto, *" Padding="50">
+
+        <!-- Barre de recherche -->
+        <SearchBar Placeholder="Rechercher un artiste..."
+                   Text="{Binding SearchText}"
+                   Grid.Row="0"
+                   Margin="10"
+                   />
+
+        <!-- Filtres -->
+        <StackLayout Orientation="Horizontal" Grid.Row="1" Spacing="15">
+            <Picker Title="Style musical"
+                    ItemsSource="{Binding Styles}"
+                    SelectedItem="{Binding SelectedStyle}"
+                    WidthRequest="150" />
+            <Picker Title="Année"
+                    ItemsSource="{Binding Years}"
+                    SelectedItem="{Binding SelectedYear}"
+                    WidthRequest="100" />
+        </StackLayout>
+
+        <!-- Grille des artistes -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding FilteredArtists}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnArtistSelected">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="5" Margin="5" BorderColor="LightGray" CornerRadius="10">
+                        <StackLayout>
+                            <Image Source="{Binding Photo}" HeightRequest="100" Aspect="AspectFill"/>
+                            <Label Text="{Binding Name}" HorizontalOptions="Center" FontAttributes="Bold"/>
+                        </StackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

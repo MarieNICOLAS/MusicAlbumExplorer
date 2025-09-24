@@ -1,0 +1,85 @@
+﻿# Build
+bin/
+obj/
+build/
+GeneratedFiles/
+
+# User-specific files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# IDE
+*.swp
+*.bak
+*.tmp
+*.orig
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# JetBrains
+.idea/
+*.iml
+
+# Visual Studio for Mac
+*.userprefs
+
+# Xamarin / MAUI related
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.jar
+*.pdb
+*.mdb
+*.exe
+*.apk.dSYM/
+*.aab.dSYM/
+platforms/android/.cxx/
+platforms/android/cmake-build/
+platforms/android/build/
+
+# NuGet
+*.nupkg
+*.snupkg
+*.nuspec
+*.psmdcp
+packages/
+project.lock.json
+project.fragment.lock.json
+
+# Logs
+*.log
+
+# MAUI .NET 6+
+*.tlog
+*.cache
+*.db
+*.lock.json
+
+# Build results
+*.dll
+*.exe
+*.app
+*.ipa
+*.xcarchive
+*.xcuserstate
+
+# Android/iOS emulator junk
+.android/
+*.keystore
+*.jks
+
+# Others
+.env
+*.local
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
